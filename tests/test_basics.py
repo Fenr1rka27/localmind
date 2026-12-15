@@ -64,3 +64,12 @@ def test_main_window_builds_without_ollama(tmp_path, monkeypatch):
     win = MainWindow(st)
     assert win.stack.count() == 5
     assert not st.running
+
+
+def test_desktop_entry_points_at_appimage(tmp_path, monkeypatch):
+    monkeypatch.setenv("APPIMAGE", "/home/someone/Apps/LocalMind.AppImage")
+    from localmind import desktop_integration as di
+    entry = di.desktop_entry()
+    assert 'Exec="/home/someone/Apps/LocalMind.AppImage"' in entry
+    assert "StartupWMClass=LocalMind" in entry and "localmind.png" in entry
+    assert di.icon_source("localmind.png").exists()

@@ -50,7 +50,8 @@ class SettingsPage(QScrollArea):
         # Desktop
         d = Card()
         d.add(label("App menu", "h2"))
-        d.add(label("Add LocalMind to your applications menu so you can open it like any other app."))
+        d.add(label("LocalMind adds itself to your applications menu, so it shows up with its icon in the menu, "
+                     "taskbar and dock. If you move the app file, just open it once and the shortcut updates."))
         row2 = QHBoxLayout()
         self.menu_btn = button("", "primary", self.toggle_menu)
         row2.addWidget(self.menu_btn)
@@ -102,8 +103,11 @@ class SettingsPage(QScrollArea):
         try:
             if desktop_integration.is_installed():
                 desktop_integration.uninstall()
+                self.state.settings["menu_entry"] = False
             else:
                 desktop_integration.install()
+                self.state.settings["menu_entry"] = True
+            self.state.save_settings()
         except OSError as e:
             QMessageBox.warning(self, "Couldn't change the app menu", str(e))
         self.update_view()

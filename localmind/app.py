@@ -102,6 +102,7 @@ def main() -> None:
         app.setWindowIcon(QIcon(str(icon)))
 
     state = AppState()
+    desktop_integration.auto_register(state.settings)   # gives the taskbar/dock its icon
     state.refresh()
     win = MainWindow(state)
     win.show()
