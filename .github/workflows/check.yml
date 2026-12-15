@@ -1,0 +1,16 @@
+name: Check
+
+on: [push, pull_request]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon0
+      - run: pip install -r requirements.txt pyflakes pytest
+      - run: python -m pyflakes localmind tests
+      - run: QT_QPA_PLATFORM=offscreen python -m pytest -q

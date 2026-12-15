@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=LocalMind
+Comment=Chat with AI models privately on your own computer
+Exec=LocalMind
+Icon=localmind
+Terminal=false
+Categories=Utility;Development;
+Keywords=AI;LLM;Ollama;Chat;

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localmind"
+dynamic = ["version"]
+description = "A beginner-friendly Linux desktop app for running AI models locally with Ollama"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["PySide6-Essentials>=6.6", "requests>=2.31", "zstandard>=0.22"]
+
+[project.gui-scripts]
+localmind = "localmind.app:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "localmind.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["localmind*"]
+
+[tool.setuptools.package-data]
+localmind = ["assets/*"]
